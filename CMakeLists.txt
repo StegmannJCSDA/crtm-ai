@@ -32,6 +32,8 @@ INCLUDE(${CMAKE_MODULE_PATH}/SetFortranFlags.cmake)
 ############################################################
 
 # Define the executable name
+SET(TESTDATAEXE testdata)
+SET(TESTBACKPROPEXE testbackprop)
 SET(TESTEXE test_constructor)
 
 # Define the library name
