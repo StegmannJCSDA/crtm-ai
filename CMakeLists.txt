@@ -4,14 +4,15 @@
 # Define the project and the depencies that it has
 ##################################################
 
-CMAKE_MINIMUM_REQUIRED(VERSION 2.8.5)
-PROJECT(NeuralNetwork LANGUAGES Fortran)
+CMAKE_MINIMUM_REQUIRED(VERSION 3.6)
+PROJECT(NeuralNetwork LANGUAGES C CXX Fortran)
 
 # Set the NeuralNetwork version
 SET(VERSION 1.0.0)
 ENABLE_TESTING() 
 
 # Look for required libraries:
+find_package(MPI REQUIRED COMPONENTS C CXX)
 find_package(HDF5 REQUIRED COMPONENTS Fortran HL)
 find_package(netCDF REQUIRED COMPONENTS Fortran)
 
@@ -31,7 +32,7 @@ INCLUDE(${CMAKE_MODULE_PATH}/SetFortranFlags.cmake)
 ############################################################
 
 # Define the executable name
-SET(TESTEXE test)
+SET(TESTEXE test_constructor)
 
 # Define the library name
 SET(NEURALLIB neural)
